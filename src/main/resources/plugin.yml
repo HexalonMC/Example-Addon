@@ -1,0 +1,16 @@
+name: HexalonAddonTemplate
+version: '${version}'
+main: com.example.hexalonaddon.HexalonAddon
+api-version: '26.2'
+description: Example addon demonstrating the Hexalon API
+depend:
+  - Hexalon
+commands:
+  discordannounce:
+    description: Send a message to the configured Discord announcements channel
+    usage: /discordannounce <message>
+    permission: hexalonaddon.announce
+permissions:
+  hexalonaddon.announce:
+    description: Allows sending messages to the Discord announcements channel
+    default: op
