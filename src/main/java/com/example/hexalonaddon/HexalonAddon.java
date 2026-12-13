@@ -1,5 +1,6 @@
 package com.example.hexalonaddon;
 
+import com.example.hexalonaddon.command.discord.ServerInfoCommand;
 import me.gamingto12.api.HexalonApi;
 import me.gamingto12.api.minecraft.command.CommandLoader;
 import me.gamingto12.api.minecraft.listener.ListenerLoader;

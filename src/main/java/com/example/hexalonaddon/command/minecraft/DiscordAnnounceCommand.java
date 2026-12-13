@@ -1,5 +1,6 @@
 package com.example.hexalonaddon.command.minecraft;
 
+import com.example.hexalonaddon.HexalonAddon;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
