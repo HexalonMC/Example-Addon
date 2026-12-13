@@ -46,7 +46,7 @@ Restart the server or reload Hexalon after changing its configuration.
 Copy this directory into a new repository, then update:
 
 - `rootProject.name` in `settings.gradle.kts`
-- `name`, `main`, and command/permission names in `src/main/resources/plugin.yml`
+- `name`, `main`, and command/permission names in `src/main/resources/paper-plugin.yml`
 - The Java package and class names under `src/main/java`
 - `hexalonApiVersion` in `gradle.properties` to the latest published API version
 

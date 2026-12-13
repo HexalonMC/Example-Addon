@@ -3,10 +3,14 @@ version: '${version}'
 main: com.example.hexalonaddon.HexalonAddon
 api-version: '26.2'
 description: Example addon demonstrating the Hexalon API
-depend:
-  - Hexalon
+dependencies:
+  server:
+    Hexalon:
+      load: BEFORE
+      required: true # this example uses the joint Hexalon API (Discord + Minecraft) therefore Hexalon is required.
+      join-classpath: true
 
-# With the Hexalon API, plugin.yml is no longer used to define commands, rather it is used to define permission nodes
+# With the Hexalon API, paper-plugin.yml is no longer used to define commands, rather it's used to define permissions
 #  for commands.
 
 permissions:
