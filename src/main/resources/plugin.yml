@@ -5,12 +5,11 @@ api-version: '26.2'
 description: Example addon demonstrating the Hexalon API
 depend:
   - Hexalon
-commands:
-  discordannounce:
-    description: Send a message to the configured Discord announcements channel
-    usage: /discordannounce <message>
-    permission: hexalonaddon.announce
+
+# With the Hexalon API, plugin.yml is no longer used to define commands, rather it is used to define permission nodes
+#  for commands.
+
 permissions:
-  hexalonaddon.announce:
+  hexalonaddon.command.discordannounce:
     description: Allows sending messages to the Discord announcements channel
     default: op

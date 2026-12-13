@@ -1,42 +1,33 @@
 package com.example.hexalonaddon;
 
-import java.util.Arrays;
-
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import io.papermc.paper.command.brigadier.CommandSourceStack;
 import me.gamingto12.api.HexalonApi;
-import org.bukkit.command.Command;
-import org.bukkit.command.CommandExecutor;
-import org.bukkit.command.CommandSender;
-import org.bukkit.plugin.java.JavaPlugin;
+import me.gamingto12.api.minecraft.command.HexalonCommand;
+import me.gamingto12.api.minecraft.command.annotation.CommandParameters;
 
-public final class DiscordAnnounceCommand implements CommandExecutor
+@CommandParameters(name = "discordannounce", description = "Announce a message to a configured Discord channel", usage = "/<command> <message>")
+public final class DiscordAnnounceCommand extends HexalonCommand<HexalonAddon>
 {
-    private final JavaPlugin plugin;
-    private final HexalonApi api;
-
-    public DiscordAnnounceCommand(JavaPlugin plugin, HexalonApi api)
-    {
-        this.plugin = plugin;
-        this.api = api;
-    }
+    private final HexalonApi api = HexalonApi.get();
 
     @Override
-    public boolean onCommand(CommandSender sender, Command command, String label, String[] args)
+    public void build(LiteralArgumentBuilder<CommandSourceStack> root)
     {
-        if (args.length == 0)
-        {
-            return false;
-        }
-
-        String message = String.join(" ", args);
-        api.channels().send("announcements", message).subscribe(
-                ignored -> plugin.getServer().getScheduler().runTask(plugin,
-                        () -> sender.sendMessage("Announcement sent to Discord.")),
-                error ->
+        root.then(argument("message", StringArgumentType.greedyString()))
+                .executes(executes(ctx ->
                 {
-                    plugin.getLogger().warning("Could not send Discord announcement: " + error.getMessage());
-                    plugin.getServer().getScheduler().runTask(plugin,
-                            () -> sender.sendMessage("Could not send the Discord announcement."));
-                });
-        return true;
+                    final String message = String.join(" ", StringArgumentType.getString(ctx, "message"));
+                    api.channels().send("announcements", message).subscribe(
+                            ignored -> plugin.getServer().getScheduler().runTask(plugin,
+                                    () -> msg(sender(ctx), "<gray>Announcement sent to Discord.")),
+                            error ->
+                            {
+                                plugin.getSLF4JLogger().warn("Could not send Discord announcement: {}", error.getMessage());
+                                plugin.getServer().getScheduler().runTask(plugin,
+                                        () -> msg(sender(ctx), "<red>Could not send the Discord announcement."));
+                            });
+                }));
     }
 }

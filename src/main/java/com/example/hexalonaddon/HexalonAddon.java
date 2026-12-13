@@ -1,8 +1,7 @@
 package com.example.hexalonaddon;
 
-import java.util.Objects;
-
 import me.gamingto12.api.HexalonApi;
+import me.gamingto12.api.minecraft.command.CommandLoader;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class HexalonAddon extends JavaPlugin
@@ -17,9 +16,7 @@ public final class HexalonAddon extends JavaPlugin
 
         HexalonApi api = HexalonApi.get();
         api.commands().register(this, new ServerInfoCommand(this));
-        Objects.requireNonNull(getCommand("discordannounce"),
-                "discordannounce must be declared in plugin.yml")
-                .setExecutor(new DiscordAnnounceCommand(this, api));
+        new CommandLoader(this, "com.example.hexalonaddon").registerOn();
 
         getLogger().info("Hexalon addon example enabled.");
     }

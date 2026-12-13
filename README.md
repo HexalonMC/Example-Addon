@@ -1,9 +1,10 @@
 # Hexalon Addon Template
 
-A small, standalone Paper plugin that demonstrates extending Hexalon. It adds:
+A small, standalone Paper plugin that demonstrates extending Hexalon. It comes with:
 
 - A Discord `/serverinfo` command that reports the Minecraft server version and player count.
-- An in-game `/discordannounce <message>` command that sends a message to a named Discord channel.
+- An in-game `/say <message>` command that broadcasts an official-looking message to the entire server.
+- An in-game `/discordannounce <message>` command that sends a message to a configured Discord channel.
 
 Hexalon remains the bridge; this addon is an example of a server-specific integration layered on top.
 
@@ -12,7 +13,7 @@ Hexalon remains the bridge; this addon is an example of a server-specific integr
 - Java 25
 - The included Gradle wrapper
 - Paper 26.2 or newer
-- Hexalon installed on the server
+- Hexalon installed on the server (because of what this example addon comes with, Hexalon is required)
 
 ## Build
 
@@ -57,4 +58,3 @@ its contents in a separate repository and enable **Template repository** under t
 **Settings → General**.
 
 See the [Discord API guide](../../docs/api/discord.md) for more integration examples.
-# Hexalon-Addon-Template
