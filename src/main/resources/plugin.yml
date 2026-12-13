@@ -13,3 +13,6 @@ permissions:
   hexalonaddon.command.discordannounce:
     description: Allows sending messages to the Discord announcements channel
     default: op
+  hexalonaddon.command.say:
+    description: Allows sending a broadcasted message to the server
+    default: op

@@ -1,4 +1,4 @@
-package com.example.hexalonaddon;
+package com.example.hexalonaddon.command.minecraft;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;

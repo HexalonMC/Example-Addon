@@ -1,4 +1,4 @@
-package com.example.hexalonaddon;
+package com.example.hexalonaddon.command.discord;
 
 import discord4j.core.event.domain.interaction.ChatInputInteractionEvent;
 import me.gamingto12.api.command.SlashCommand;
